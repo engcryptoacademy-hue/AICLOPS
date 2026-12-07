@@ -12,12 +12,12 @@ Status legend: `[x]` done and verified · `[ ]` not done · **PENDING** = waitin
 
 ## Required workflow (Topic 8) — the main grading path
 
-1. [ ] Simple Java program written
-2. [ ] Program pushed to GitHub
-3. [ ] Program cloned from GitHub
+1. [x] Simple Java program written
+2. [x] Program pushed to GitHub
+3. [x] Program cloned from GitHub
 4. [ ] Program run in a local Virtual Machine
-5. [ ] Program carried to an AWS VM
-6. [ ] Program run on the AWS VM
+5. [ ] Program carried to an AWS VM — skipped (no payment method)
+6. [ ] Program run on the AWS VM — skipped
 
 The AI feature is a small optional add-on. The program must work fully without an API key.
 
@@ -93,18 +93,12 @@ The assistant stops and asks whenever an account login, payment, credential or m
 - [x] Launchers: `run.cmd` (Windows menu / direct) and `run.sh` (Linux menu / direct). No web UI on purpose (brief: no dashboard).
 - [x] Evidence: `01_java_version.png`, `02_application_running_windows.png` — real captures of a real PowerShell window (2026-12-07), window-only capture via `E:\tools\evidence-window.ps1`
 
-## Phase 3 — GitHub
-- [ ] Set Git name/email (you choose the values)
-- [ ] `git init`, secret check (no `.env`, keys, `target/`)
-- [ ] You create the empty repo on github.com
-- [ ] Approval → push
-- [ ] Clone into a clean folder and build/run from the clone
-- [ ] Evidence: `03_github_repository.png`, `04_clone_from_github.png`
-
-## Phase 3 status
-- [x] Local repo initialised (`main`), `.gitattributes`, secret scan clean (only fake test fixtures), `target/` ignored
-- [x] GitHub CLI 2.106.1 at `E:\tools\gh` (checksum verified)
-- [ ] **PENDING:** team approval to publish + `gh auth login`
+## Phase 3 — GitHub (done 2026-12-07)
+- [x] Repo-local Git identity = GitHub account `engcryptoacademy-hue` with its GitHub no-reply e-mail
+- [x] `git init`, final secret/privacy scan (only fake test fixtures; no student IDs, no e-mail, no keys)
+- [x] `gh repo create AICLOPS --public --push` -> https://github.com/engcryptoacademy-hue/AICLOPS (verified PUBLIC, anonymous HTTP 200, remote HEAD = local HEAD)
+- [x] Cloned into a clean folder `E:\cloud project\clone-test` and built there: Tests run: 43, Failures 0, BUILD SUCCESS (`docs/build_and_test_output_clone.txt`)
+- [x] Evidence: `03_github_repository.png` (signed-out InPrivate view), `04_clone_from_github.png`
 
 ## Phase 4 — Local VM
 - [x] Ubuntu Server 24.04 cloud image OVA downloaded to E: (SHA-256 verified)
@@ -112,12 +106,15 @@ The assistant stops and asks whenever an account login, payment, credential or m
 - [x] **Compatibility problem found (2026-12-07):** VirtualBox 6.1.18 runs through Hyper-V ("NEM" mode, VT-x held by Hyper-V/WSL2). The Ubuntu 24.04 kernel panicked during boot (stack guard page / IO-APIC timer), also with 1 vCPU. → Upgrade recommended.
 - [x] VirtualBox 7.2.22 installer downloaded to `E:\tools\downloads\virtualbox` (SHA-256 + Oracle signature verified)
 - [x] VirtualBox 7.2.22 installed (2026-12-07) and retested: still runs through Hyper-V (NEM, "VT-x is not available"). Ubuntu 24.04 still does not boot: hangs in the initramfs (timer ticks stop, RAID6 benchmark never finishes) with 2 vCPU; with 1 vCPU kernel panic "IO-APIC + timer doesn't work". Also tried: SATA instead of SCSI, paravirt minimal/none, HPET on, 1 vCPU.
-- [ ] **PENDING (team approval + admin + restart):** turn the Windows hypervisor off (`bcdedit /set hypervisorlaunchtype off`) so VirtualBox gets VT-x directly. Undo after the project with `bcdedit /set hypervisorlaunchtype auto` + restart (WSL2 needs it).
+- [x] Team approved; applied via UAC on 2026-12-07 (**restart pending**): turn the Windows hypervisor off (`bcdedit /set hypervisorlaunchtype off`) so VirtualBox gets VT-x directly. Undo after the project with `bcdedit /set hypervisorlaunchtype auto` + restart (WSL2 needs it).
 - [ ] `sudo apt install git openjdk-21-jdk maven`
 - [ ] `git clone` → `mvn package` → run
 - [ ] Evidence: `05_local_vm_running.png`, `06_application_running_local_vm.png`
 
-## Phase 5 — AWS VM
+## Phase 5 — AWS VM — **SKIPPED (team decision 2026-12-07)**
+An AWS account needs a payment method and the team decided not to provide one, so no AWS sign-in,
+no resources and no charges. Documented honestly in README, DEPLOYMENT, report and slides; the
+prepared EC2 procedure stays in `docs/DEPLOYMENT.md`. Items below are **not performed**.
 - [ ] Cost explanation + current pricing/eligibility check
 - [ ] You sign in to AWS (MFA etc. done by you)
 - [ ] Approval → launch EC2 instance, SSH restricted to your IP
@@ -144,13 +141,13 @@ The assistant stops and asks whenever an account login, payment, credential or m
 |---|---|
 | `evidence/01_java_version.png` | DONE (verified) |
 | `evidence/02_application_running_windows.png` | DONE (verified) |
-| `evidence/03_github_repository.png` | PENDING |
-| `evidence/04_clone_from_github.png` | PENDING |
+| `evidence/03_github_repository.png` | DONE (verified) |
+| `evidence/04_clone_from_github.png` | DONE (verified) |
 | `evidence/05_local_vm_running.png` | PENDING |
 | `evidence/06_application_running_local_vm.png` | PENDING |
-| `evidence/07_aws_instance_console.png` | PENDING |
-| `evidence/08_ssh_connection.png` | PENDING |
-| `evidence/09_application_running_aws_vm.png` | PENDING |
+| `evidence/07_aws_instance_console.png` | NOT PERFORMED (AWS skipped) |
+| `evidence/08_ssh_connection.png` | NOT PERFORMED (AWS skipped) |
+| `evidence/09_application_running_aws_vm.png` | NOT PERFORMED (AWS skipped) |
 | `recordings/Demonstration.mp4` | PENDING |
 
 ## Open items
