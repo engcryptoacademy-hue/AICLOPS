@@ -1,0 +1,8 @@
+# Keep line endings correct for each platform
+* text=auto
+*.sh  text eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.pdf binary
+*.pptx binary
+*.mp4 binary

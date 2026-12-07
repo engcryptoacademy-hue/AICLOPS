@@ -1,0 +1,28 @@
+# Build output
+target/
+
+# Local secrets - NEVER commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.ppk
+id_rsa*
+id_ed25519*
+*.p12
+*.jks
+credentials*
+aws-credentials*
+
+# IDE / OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large media (the demonstration video is submitted separately, not pushed to GitHub)
+recordings/*.mp4
+recordings/*.mkv

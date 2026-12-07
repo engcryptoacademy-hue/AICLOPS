@@ -1,0 +1,22 @@
+2026-12-01 09:14:02.118 INFO  [main] c.e.orders.Application - Starting order-service v2.3.1 on host app-01
+2026-12-01 09:14:02.540 INFO  [main] c.e.orders.config.DataSourceConfig - Connecting to database at db.internal:5432
+2026-12-01 09:14:05.611 WARN  [main] c.e.orders.config.DataSourceConfig - Database connection slow (3071 ms)
+2026-12-01 09:14:06.002 INFO  [main] c.e.orders.Application - Started order-service in 4.2 seconds
+2026-12-01 09:20:11.374 INFO  [http-nio-8080-exec-1] c.e.orders.api.OrderController - GET /orders/1042 200 (34 ms)
+2026-12-01 09:21:45.902 ERROR [http-nio-8080-exec-3] c.e.orders.payment.PaymentClient - Payment request failed
+java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at c.e.orders.payment.PaymentClient.charge(PaymentClient.java:88)
+2026-12-01 09:22:10.115 WARN  [http-nio-8080-exec-4] c.e.orders.payment.PaymentClient - Retrying payment request (attempt 2 of 3)
+2026-12-01 09:22:40.118 ERROR [http-nio-8080-exec-4] c.e.orders.payment.PaymentClient - java.net.SocketTimeoutException: Read timed out after 30000 ms
+2026-12-01 09:30:00.001 INFO  [scheduler-1] c.e.orders.jobs.ReportJob - Writing daily report to /var/app/reports/daily.csv
+2026-12-01 09:30:00.044 ERROR [scheduler-1] c.e.orders.jobs.ReportJob - Could not write report: /var/app/reports/daily.csv (Permission denied)
+2026-12-01 09:35:17.630 ERROR [http-nio-8080-exec-7] c.e.orders.api.OrderController - Unhandled error for GET /orders/null
+java.lang.NullPointerException: Cannot invoke "String.trim()" because "orderId" is null
+	at c.e.orders.api.OrderController.getOrder(OrderController.java:57)
+2026-12-01 09:41:02.889 ERROR [http-nio-8080-exec-2] c.e.orders.auth.LoginService - Authentication failed for user=demo token=demo-not-a-real-token from 10.0.0.15
+2026-12-01 09:52:30.200 ERROR [batch-import] c.e.orders.importer.CsvImporter - Import aborted
+java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Arrays.copyOf(Arrays.java:3537)
+2026-12-01 09:52:30.215 FATAL [batch-import] c.e.orders.Application - Worker thread stopped unexpectedly
+2026-12-01 09:55:00.000 INFO  [main] c.e.orders.Application - Health check: DOWN

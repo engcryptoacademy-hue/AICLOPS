@@ -1,0 +1,8 @@
+Dec  1 10:02:11 web-01 app[2231]: INFO  Starting web worker on port 8080
+Dec  1 10:02:11 web-01 app[2231]: ERROR java.net.BindException: Address already in use
+Dec  1 10:05:43 web-01 app[2240]: ERROR Failed to write upload cache: No space left on device
+Dec  1 10:06:02 web-01 app[2240]: ERROR Could not open config file /etc/app/app.yml: No such file or directory
+Dec  1 10:07:15 web-01 app[2240]: ERROR java.sql.SQLException: Too many connections
+Dec  1 10:08:30 web-01 app[2240]: ERROR Exception in thread "main" java.lang.NoClassDefFoundError: org/postgresql/Driver
+Dec  1 10:09:00 web-01 app[2240]: WARN  Disk usage at 91% on /var
+Dec  1 10:09:30 web-01 app[2240]: INFO  Request served in 12 ms

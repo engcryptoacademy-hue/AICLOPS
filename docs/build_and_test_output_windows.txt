@@ -1,0 +1,60 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< com.aiclops:aiclops >-------------------------
+[INFO] Building AICLOPS - AI-Assisted Application Log Analyzer 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ aiclops ---
+[INFO] Deleting E:\cloud project\AICLOPS\target
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ aiclops ---
+[INFO] skip non existing resourceDirectory E:\cloud project\AICLOPS\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ aiclops ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 20 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ aiclops ---
+[INFO] skip non existing resourceDirectory E:\cloud project\AICLOPS\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ aiclops ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ aiclops ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.aiclops.ai.AiClientParsingTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.179 s -- in com.aiclops.ai.AiClientParsingTest
+[INFO] Running com.aiclops.ai.AiConfigTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.321 s -- in com.aiclops.ai.AiConfigTest
+[INFO] Running com.aiclops.ai.AiPromptBuilderTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.224 s -- in com.aiclops.ai.AiPromptBuilderTest
+[INFO] Running com.aiclops.ai.JsonTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s -- in com.aiclops.ai.JsonTest
+[INFO] Running com.aiclops.ai.RedactorTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in com.aiclops.ai.RedactorTest
+[INFO] Running com.aiclops.analysis.LogAnalyzerTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.130 s -- in com.aiclops.analysis.LogAnalyzerTest
+[INFO] Running com.aiclops.analysis.LogLoaderTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.069 s -- in com.aiclops.analysis.LogLoaderTest
+[INFO] Running com.aiclops.MainTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.130 s -- in com.aiclops.MainTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 43, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ aiclops ---
+[INFO] Building jar: E:\cloud project\AICLOPS\target\aiclops.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  ??.??? s
+[INFO] Finished at: ????-??-??T??:??:??+03:00
+[INFO] ------------------------------------------------------------------------

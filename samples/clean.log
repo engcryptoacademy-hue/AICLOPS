@@ -1,0 +1,5 @@
+2026-12-01 08:00:00.001 INFO  [main] c.e.orders.Application - Starting order-service v2.3.1
+2026-12-01 08:00:02.410 INFO  [main] c.e.orders.Application - Started order-service in 2.4 seconds
+2026-12-01 08:05:11.374 INFO  [http-nio-8080-exec-1] c.e.orders.api.OrderController - GET /orders/1001 200 (21 ms)
+2026-12-01 08:05:12.002 DEBUG [http-nio-8080-exec-1] c.e.orders.api.OrderController - Error rate in the last hour: 0
+2026-12-01 08:10:00.000 INFO  [main] c.e.orders.Application - Health check: UP
