@@ -1,0 +1,162 @@
+# Real output from the local VirtualBox VM (Ubuntu Server 24.04, user student, host aiclops-vm), 2026-12-07.
+# Only Maven's 'Downloading/Downloaded' dependency lines were removed to keep the file readable.
+
+$ lsb_release -d
+Description:	Ubuntu 24.04.5 LTS
+$ java -version
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)
+$ mvn -version
+Apache Maven 3.8.7
+Maven home: /usr/share/maven
+Java version: 21.0.13.1, vendor: Ubuntu, runtime: /usr/lib/jvm/java-21-openjdk-amd64
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "6.8.0-147-generic", arch: "amd64", family: "unix"
+$ git clone https://github.com/engcryptoacademy-hue/AICLOPS.git
+Cloning into 'AICLOPS'...
+$ git log --oneline -1
+73ac5fd Update project plan: GitHub done, AWS skipped
+$ mvn -B clean package
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< com.aiclops:aiclops >-------------------------
+[INFO] Building AICLOPS - AI-Assisted Application Log Analyzer 1.0.0
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-clean-plugin:2.5:clean (default-clean) @ aiclops ---
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ aiclops ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory /home/student/AICLOPS/src/main/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.13.0:compile (default-compile) @ aiclops ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 20 source files with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ aiclops ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory /home/student/AICLOPS/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.13.0:testCompile (default-testCompile) @ aiclops ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.2:test (default-test) @ aiclops ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.aiclops.analysis.LogLoaderTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.335 s -- in com.aiclops.analysis.LogLoaderTest
+[INFO] Running com.aiclops.analysis.LogAnalyzerTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.338 s -- in com.aiclops.analysis.LogAnalyzerTest
+[INFO] Running com.aiclops.MainTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.271 s -- in com.aiclops.MainTest
+[INFO] Running com.aiclops.ai.AiConfigTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.106 s -- in com.aiclops.ai.AiConfigTest
+[INFO] Running com.aiclops.ai.AiPromptBuilderTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.230 s -- in com.aiclops.ai.AiPromptBuilderTest
+[INFO] Running com.aiclops.ai.JsonTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in com.aiclops.ai.JsonTest
+[INFO] Running com.aiclops.ai.RedactorTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in com.aiclops.ai.RedactorTest
+[INFO] Running com.aiclops.ai.AiClientParsingTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.095 s -- in com.aiclops.ai.AiClientParsingTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 43, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- maven-jar-plugin:3.4.2:jar (default-jar) @ aiclops ---
+[INFO] Building jar: /home/student/AICLOPS/target/aiclops.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  35.800 s
+[INFO] Finished at: 2026-12-07T18:53:06Z
+[INFO] ------------------------------------------------------------------------
+$ java -jar target/aiclops.jar samples/server-issues.log
+======================================================================
+ AICLOPS - AI-Assisted Application Log Analyzer  v1.0.0
+======================================================================
+Source          : samples/server-issues.log
+Lines analyzed  : 8
+Flagged lines   : 6
+Issue categories: 6
+Overall severity: CRITICAL
+
+--- RULE-BASED ANALYSIS (local rules, no AI) -------------------------
+
+[1] CRITICAL | Disk full | 1 line(s)
+    Lines:
+      L3  Dec  1 10:05:43 web-01 app[2240]: ERROR Failed to write upload cache: No space left on device
+    Explanation:
+      A write failed because the disk or partition is full.
+    Suggested checks (review manually - nothing is executed):
+      - Check free disk space (Linux: df -h, Windows: File Explorer >
+        This PC).
+      - Find large or growing folders such as old logs, temp files or
+        uploads.
+      - Check whether log rotation is configured.
+
+[2] HIGH | Port already in use | 1 line(s)
+    Lines:
+      L2  Dec  1 10:02:11 web-01 app[2231]: ERROR java.net.BindException: Address already in use
+    Explanation:
+      The application could not start listening because another process
+      already uses the port.
+    Suggested checks (review manually - nothing is executed):
+      - Find which process uses the port (Linux: ss -ltnp, Windows:
+        netstat -ano).
+      - Check whether an older copy of the application is still running.
+      - Change the configured port if the conflict is expected.
+
+[3] HIGH | Database error | 1 line(s)
+    Lines:
+      L5  Dec  1 10:07:15 web-01 app[2240]: ERROR java.sql.SQLException: Too many connections
+    Explanation:
+      The application had a problem talking to its database.
+    Suggested checks (review manually - nothing is executed):
+      - Check that the database server is running and reachable from
+        this machine.
+      - Check the connection settings (host, port, database name, user).
+      - Check the database connection limit and the application's
+        connection pool size.
+
+[4] HIGH | Missing class / library | 1 line(s)
+    Lines:
+      L6  Dec  1 10:08:30 web-01 app[2240]: ERROR Exception in thread "main" java.lang.NoClassDefFoundError: org/post...
+    Explanation:
+      A required class or library was not found when the application
+      ran.
+    Suggested checks (review manually - nothing is executed):
+      - Check that the dependency is included in the build or on the
+        classpath.
+      - Check that the Java version and library versions match the
+        build.
+
+[5] MEDIUM | File not found | 1 line(s)
+    Lines:
+      L4  Dec  1 10:06:02 web-01 app[2240]: ERROR Could not open config file /etc/app/app.yml: No such file or directory
+    Explanation:
+      The application expected a file or folder that does not exist.
+    Suggested checks (review manually - nothing is executed):
+      - Check the path in the configuration and the current working
+        directory.
+      - Check that the file was deployed together with the application.
+
+[6] LOW | Warning | 1 line(s)
+    Lines:
+      L7  Dec  1 10:09:00 web-01 app[2240]: WARN  Disk usage at 91% on /var
+    Explanation:
+      A warning: not a failure yet, but it may point to a problem that
+      grows over time.
+    Suggested checks (review manually - nothing is executed):
+      - Check whether the warning repeats often or appears just before
+        errors.
+
+Tip: add --ai for an optional AI-assisted explanation (needs an API key, asks before sending).
+exit code: 0

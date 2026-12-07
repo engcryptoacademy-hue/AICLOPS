@@ -46,14 +46,18 @@ VBoxManage startvm AICLOPS-VM --type gui
 
 A normal Ubuntu Server ISO installation works the same way; only the first-boot setup differs.
 
-> Note: on our Windows 10 host, Hyper-V/WSL2 is enabled. VirtualBox 6.1.18 could not boot the Ubuntu
-> 24.04 kernel in that mode (kernel panic early in boot), so VirtualBox was upgraded to 7.2.
+> Note: on our Windows 10 host, Hyper-V/WSL2 was enabled, so VirtualBox could only run through the
+> Windows hypervisor ("NEM" mode). In that mode the Ubuntu 24.04 kernel received no timer interrupts:
+> it hung or panicked early in boot ("IO-APIC + timer doesn't work") with both VirtualBox 6.1.18 and
+> 7.2.22. The fix was to turn the Windows hypervisor off for the project
+> (`bcdedit /set hypervisorlaunchtype off` as administrator, then restart), so VirtualBox uses VT-x
+> directly. Undo afterwards with `bcdedit /set hypervisorlaunchtype auto` and a restart.
 
 ### 2.2 Install the tools, clone, build and run (inside the VM)
 
 ```bash
 sudo apt update
-sudo apt install -y git openjdk-21-jdk maven
+sudo apt install -y git openjdk-21-jdk-headless maven
 git clone https://github.com/engcryptoacademy-hue/AICLOPS.git
 cd AICLOPS
 mvn clean package

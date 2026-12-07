@@ -15,7 +15,7 @@ Status legend: `[x]` done and verified · `[ ]` not done · **PENDING** = waitin
 1. [x] Simple Java program written
 2. [x] Program pushed to GitHub
 3. [x] Program cloned from GitHub
-4. [ ] Program run in a local Virtual Machine
+4. [x] Program run in a local Virtual Machine
 5. [ ] Program carried to an AWS VM — skipped (no payment method)
 6. [ ] Program run on the AWS VM — skipped
 
@@ -106,10 +106,11 @@ The assistant stops and asks whenever an account login, payment, credential or m
 - [x] **Compatibility problem found (2026-12-07):** VirtualBox 6.1.18 runs through Hyper-V ("NEM" mode, VT-x held by Hyper-V/WSL2). The Ubuntu 24.04 kernel panicked during boot (stack guard page / IO-APIC timer), also with 1 vCPU. → Upgrade recommended.
 - [x] VirtualBox 7.2.22 installer downloaded to `E:\tools\downloads\virtualbox` (SHA-256 + Oracle signature verified)
 - [x] VirtualBox 7.2.22 installed (2026-12-07) and retested: still runs through Hyper-V (NEM, "VT-x is not available"). Ubuntu 24.04 still does not boot: hangs in the initramfs (timer ticks stop, RAID6 benchmark never finishes) with 2 vCPU; with 1 vCPU kernel panic "IO-APIC + timer doesn't work". Also tried: SATA instead of SCSI, paravirt minimal/none, HPET on, 1 vCPU.
-- [x] Team approved; applied via UAC on 2026-12-07 (**restart pending**): turn the Windows hypervisor off (`bcdedit /set hypervisorlaunchtype off`) so VirtualBox gets VT-x directly. Undo after the project with `bcdedit /set hypervisorlaunchtype auto` + restart (WSL2 needs it).
-- [ ] `sudo apt install git openjdk-21-jdk maven`
-- [ ] `git clone` → `mvn package` → run
-- [ ] Evidence: `05_local_vm_running.png`, `06_application_running_local_vm.png`
+- [x] Team approved; applied via UAC on 2026-12-07 (restart done; VirtualBox log now shows "VT-x w/ nested paging"): turn the Windows hypervisor off (`bcdedit /set hypervisorlaunchtype off`) so VirtualBox gets VT-x directly. Undo after the project with `bcdedit /set hypervisorlaunchtype auto` + restart (WSL2 needs it).
+- [x] VM boots (Ubuntu 24.04.5 LTS, host name aiclops-vm), cloud-init done, SSH via 127.0.0.1:2222 with key
+- [x] `sudo apt install git openjdk-21-jdk-headless maven` (git 2.43.0, OpenJDK 21.0.13.1, Maven 3.8.7)
+- [x] `git clone` from GitHub → `mvn -B clean package`: Tests run: 43, Failures 0, BUILD SUCCESS → app run, exit 0 (`docs/vm_build_and_test_output.txt`)
+- [x] Evidence: `05_local_vm_running.png` (VirtualBox Manager), `06_application_running_local_vm.png` (VM console)
 
 ## Phase 5 — AWS VM — **SKIPPED (team decision 2026-12-07)**
 An AWS account needs a payment method and the team decided not to provide one, so no AWS sign-in,
@@ -143,8 +144,8 @@ prepared EC2 procedure stays in `docs/DEPLOYMENT.md`. Items below are **not perf
 | `evidence/02_application_running_windows.png` | DONE (verified) |
 | `evidence/03_github_repository.png` | DONE (verified) |
 | `evidence/04_clone_from_github.png` | DONE (verified) |
-| `evidence/05_local_vm_running.png` | PENDING |
-| `evidence/06_application_running_local_vm.png` | PENDING |
+| `evidence/05_local_vm_running.png` | DONE (verified) |
+| `evidence/06_application_running_local_vm.png` | DONE (verified) |
 | `evidence/07_aws_instance_console.png` | NOT PERFORMED (AWS skipped) |
 | `evidence/08_ssh_connection.png` | NOT PERFORMED (AWS skipped) |
 | `evidence/09_application_running_aws_vm.png` | NOT PERFORMED (AWS skipped) |
