@@ -123,16 +123,16 @@ prepared EC2 procedure stays in `docs/DEPLOYMENT.md`. Items below are **not perf
 - [ ] Evidence: `07_aws_instance_console.png`, `08_ssh_connection.png`, `09_application_running_aws_vm.png`
 - [ ] Stop/terminate instance; confirm no leftover EBS volumes / Elastic IPs
 
-## Phase 6 — Evidence and recording
-- [ ] Evidence checklist below kept up to date
-- [ ] OBS screen-only settings checklist
-- [ ] `recordings/Demonstration.mp4` recorded by you and verified with ffprobe
+## Phase 6 — Evidence and recording (done 2026-12-07)
+- [x] Evidence checklist below kept up to date (01-06 real window captures; 07-09 not performed)
+- [x] OBS 30.0.2 profile/scene "AICLOPS": display capture only, no webcam source; 1920x1080, 30 fps
+- [x] `recordings/Demonstration.mp4` recorded while the real workflow ran (Windows build + run, public GitHub page, fresh clone + build, Ubuntu VM clone + build + run, AWS "not performed" note, results slide); verified with ffprobe (h264 1920x1080, 284.8 s) and by checking frames. Not pushed to GitHub (git-ignored).
 
-## Phase 7 — Final documentation
-- [ ] `docs/Architecture.png`
-- [ ] `docs/Final_Report.pdf` (16 sections, real results only)
-- [ ] `docs/Presentation.pptx` (9–11 slides) + `docs/Speaker_Notes.md`
-- [ ] Final verification and submission checklist
+## Phase 7 — Final documentation (done 2026-12-07)
+- [x] `docs/Architecture.png` (AWS shown as not deployed)
+- [x] `docs/Final_Report.pdf` (13 pages, the 16 sections, real results only) — **kept local** (contains student IDs); generator `E:\tools\docgen\report.py`
+- [x] `docs/Presentation.pptx` + `docs/Presentation.pdf` (11 slides, same layout; PowerPoint is not installed, so the PDF is drawn from the same slide definition) + `docs/Speaker_Notes.md` (slides 1-5 and 11 Mohammed, 6-10 Khaled); generator `E:\tools\docgen\slides.py`
+- [x] Final verification and submission checklist
 
 ---
 
@@ -149,8 +149,9 @@ prepared EC2 procedure stays in `docs/DEPLOYMENT.md`. Items below are **not perf
 | `evidence/07_aws_instance_console.png` | NOT PERFORMED (AWS skipped) |
 | `evidence/08_ssh_connection.png` | NOT PERFORMED (AWS skipped) |
 | `evidence/09_application_running_aws_vm.png` | NOT PERFORMED (AWS skipped) |
-| `recordings/Demonstration.mp4` | PENDING |
+| `recordings/Demonstration.mp4` | DONE (verified, 4 min 45 s) |
 
 ## Open items
-- Khaled Baidan's student ID (needed for the report and slides)
-- Instructor name (only if required)
+- Khaled Baidan's student ID: set `KHALED_ID` in `E:\tools\docgen\report.py` and run it again (only the report shows IDs)
+- Instructor name (only if required): `INSTRUCTOR` in the same file
+- After the project: `bcdedit /set hypervisorlaunchtype auto` (as administrator) + restart to turn WSL2/Hyper-V back on

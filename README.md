@@ -152,11 +152,25 @@ The unit tests (JUnit 5) are in `tests/java` and cover the rules, the log loader
 masking, the AI prompt builder (only flagged lines, limits), AI configuration, JSON handling,
 AI response parsing, and the command line. The tests make **no network calls**.
 
+## Verified results
+
+| Environment | Java / Maven | Result |
+|---|---|---|
+| Windows 10 laptop | Temurin 21.0.13.1 / Maven 3.9.16 | 43 tests passed, BUILD SUCCESS ([log](docs/build_and_test_output_windows.txt)) |
+| Fresh clone from GitHub (Windows) | Temurin 21.0.13.1 / Maven 3.9.16 | 43 tests passed, BUILD SUCCESS ([log](docs/build_and_test_output_clone.txt)) |
+| Local VM: Ubuntu Server 24.04.5 in VirtualBox 7.2 | OpenJDK 21.0.13.1 / Maven 3.8.7 | 43 tests passed, BUILD SUCCESS, program run ([log](docs/vm_build_and_test_output.txt)) |
+| AWS EC2 | - | **not performed** (an AWS account needs a payment method) |
+
+Real screenshots of each step are in [`evidence/`](evidence) (01-06). The slides are in
+[`docs/Presentation.pdf`](docs/Presentation.pdf) / `.pptx`, with [speaker notes](docs/Speaker_Notes.md).
+The final report PDF contains student ID numbers, so it is submitted separately and not stored in
+this public repository.
+
 ## Running on Ubuntu (local VM or AWS EC2)
 
 ```bash
 sudo apt update
-sudo apt install -y git openjdk-21-jdk maven
+sudo apt install -y git openjdk-21-jdk-headless maven
 git clone https://github.com/engcryptoacademy-hue/AICLOPS.git
 cd AICLOPS
 mvn clean package
