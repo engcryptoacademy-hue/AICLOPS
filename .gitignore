@@ -26,3 +26,6 @@ desktop.ini
 # Large media (the demonstration video is submitted separately, not pushed to GitHub)
 recordings/*.mp4
 recordings/*.mkv
+
+# Final report contains student ID numbers - kept local, not published
+docs/Final_Report.pdf
